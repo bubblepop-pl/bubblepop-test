@@ -1,0 +1,72 @@
+{
+  "basePath": "auto",
+  "position": "right",
+  "offsetX": 20,
+  "offsetY": 20,
+  "bubbleSize": 84,
+  "accent": "#111111",
+  "ring": null,
+  "ringWidth": 3,
+  "delay": 1,
+  "rememberDismiss": true,
+  "log": true,
+  "exclude": [
+    { "type": "contains", "value": "/koszyk" }
+  ],
+  "videos": [
+    {
+      "id": "powitanie",
+      "name": "Powitanie",
+      "src": "media/demo.mp4",
+      "poster": "media/demo.jpg",
+      "label": "Cześć! Zobacz nowości",
+      "title": "Witaj w Alba Studio",
+      "caption": "Ręcznie robione dzianiny z naturalnej wełny. Na start mamy dla Ciebie −20% na pierwsze zamówienie.",
+      "show": [{ "type": "exact", "value": "/" }],
+      "ring": "#000000",
+      "ringWidth": 3,
+      "discount": {
+        "enabled": true,
+        "code": "START20",
+        "label": "−20%",
+        "applyUrl": "koszyk.html?kod={code}",
+        "applyLabel": "Użyj kodu w koszyku →"
+      },
+      "choices": [
+        { "label": "Powitanie", "video": "powitanie" },
+        { "label": "Nowa kolekcja", "video": "kolekcja-zima" },
+        { "label": "Sweter Alba", "video": "sweter-alba" }
+      ],
+      "cta": [
+        { "label": "Zobacz kolekcję", "url": "kolekcja.html", "style": "primary" },
+        { "label": "Sweter Alba", "url": "produkt.html", "style": "secondary" }
+      ]
+    },
+    {
+      "id": "sweter-alba",
+      "name": "Sweter Alba",
+      "src": "media/demo.mp4",
+      "poster": "media/demo.jpg",
+      "label": "Zobacz sweter na żywo",
+      "title": "Sweter Alba · 489 zł",
+      "caption": "Miękka merynosowa wełna w kolorze owsianym. Krój oversize — jeśli wahasz się między rozmiarami, wybierz mniejszy.",
+      "show": [{ "type": "contains", "value": "/produkt" }],
+      "ring": null,
+      "discount": { "enabled": false, "code": "ALBA10", "label": "−10%" },
+      "cta": [
+        { "label": "Dodaj do koszyka", "url": "koszyk.html?dodano=sweter-alba", "style": "primary" },
+        { "label": "Tabela rozmiarów", "url": "https://example.com/rozmiary", "style": "secondary", "newTab": true }
+      ]
+    },
+    {
+      "id": "kolekcja-zima",
+      "name": "Kolekcja Zima (tylko z wyboru)",
+      "src": "media/demo.mp4",
+      "poster": "media/demo.jpg",
+      "title": "Kolekcja Zima 2026",
+      "caption": "Sześć nowych modeli w ziemistych kolorach. To wideo pojawia się tylko po kliknięciu wyboru — nie ma własnych reguł URL.",
+      "show": [],
+      "cta": [{ "label": "Przeglądaj kolekcję", "url": "kolekcja.html", "style": "primary" }]
+    }
+  ]
+}

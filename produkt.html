@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sweter Alba — Alba Studio (test Bubble Pop)</title>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="testbar" role="note"><strong>Strona testowa Bubble Pop — nie jest to prawdziwy sklep</strong><span><a href="index.html">Strona główna</a> · <a href="kolekcja.html">Kolekcja</a> · <a href="produkt.html" aria-current="page">Sweter Alba</a> · <a href="koszyk.html">Koszyk</a> · <a href="test.html">Plac testowy</a></span></div>
+<header class="shop">
+  <a class="logo" href="index.html">ALBA STUDIO</a>
+  <nav class="main" aria-label="Menu sklepu"><a href="kolekcja.html">Kolekcja</a><a href="produkt.html">Sweter Alba</a><a href="koszyk.html">Koszyk (<span id="cc">0</span>)</a></nav>
+</header>
+<main>
+<section class="product">
+  <img src="media/sweter.jpg" alt="Sweter Alba w kolorze owsianym" width="480" height="600">
+  <div>
+    <h1>Sweter Alba</h1>
+    <div class="price">489 zł</div>
+    <p>Miękki sweter z wełny merynosowej w kolorze owsianym. Luźny krój, prążkowany splot, ręczne wykończenie.</p>
+    <div>Rozmiar:</div>
+    <div class="sizes" role="group" aria-label="Rozmiar">
+      <button type="button" aria-pressed="false">XS</button><button type="button" aria-pressed="true">S</button><button type="button" aria-pressed="false">M</button><button type="button" aria-pressed="false">L</button>
+    </div>
+    <a class="btn" href="koszyk.html?dodano=sweter-alba">Dodaj do koszyka</a>
+    <p class="note">Test: tu powinien pojawić się bąbelek „Sweter Alba” — bez ramki, bez kodu rabatowego, z przyciskiem „Dodaj do koszyka”.</p>
+  </div>
+</section>
+</main>
+<script>document.querySelectorAll('.sizes button').forEach(function(b){b.onclick=function(){document.querySelectorAll('.sizes button').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true')}})</script>
+<footer>Alba Studio to fikcyjna marka stworzona do testów widżetu Bubble Pop. Żadne zamówienie nie zostanie zrealizowane.</footer>
+<script>try{document.getElementById('cc').textContent=sessionStorage.getItem('alba:cart')?'1':'0'}catch(e){}</script>
+<script src="w.js" data-config="config.json" defer></script>
+</body>
+</html>

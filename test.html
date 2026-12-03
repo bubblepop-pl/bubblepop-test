@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Plac testowy — Alba Studio (test Bubble Pop)</title>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="testbar" role="note"><strong>Strona testowa Bubble Pop — nie jest to prawdziwy sklep</strong><span><a href="index.html">Strona główna</a> · <a href="kolekcja.html">Kolekcja</a> · <a href="produkt.html">Sweter Alba</a> · <a href="koszyk.html">Koszyk</a> · <a href="test.html" aria-current="page">Plac testowy</a></span></div>
+<header class="shop">
+  <a class="logo" href="index.html">ALBA STUDIO</a>
+  <nav class="main" aria-label="Menu sklepu"><a href="kolekcja.html">Kolekcja</a><a href="produkt.html">Sweter Alba</a><a href="koszyk.html">Koszyk (<span id="cc">0</span>)</a></nav>
+</header>
+<main>
+<style>
+.pg{display:grid;grid-template-columns:minmax(280px,420px) 1fr;gap:36px;align-items:start}
+.panel{background:#fff;border:1px solid #e4dfd8;border-radius:8px;padding:20px}
+.panel h3{margin:0 0 12px;font-size:16px}
+fieldset{border:0;padding:0;margin:0 0 18px}
+legend{font-weight:600;font-size:14px;margin-bottom:8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{display:inline-flex;align-items:center;gap:6px;border:1px solid #d6d0c7;border-radius:999px;padding:6px 12px;font-size:14px;cursor:pointer;background:#fff}
+.opts label:has(input:checked){border-color:#1d1b19;background:#1d1b19;color:#fff}
+.sw{display:inline-block;width:14px;height:14px;border-radius:50%;border:1px solid #bbb}
+input[type=text]{width:100%;padding:9px 10px;border:1px solid #d6d0c7;border-radius:6px;font:inherit}
+input[type=color]{width:44px;height:32px;border:1px solid #d6d0c7;border-radius:6px;padding:2px;background:#fff;vertical-align:middle}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn.sm{padding:10px 16px;font-size:12px}
+#log{font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;background:#1d1b19;color:#e8e3da;border-radius:6px;padding:10px;height:180px;overflow:auto;white-space:pre-wrap;margin:0}
+#cfg{font:12px/1.45 ui-monospace,Menlo,Consolas,monospace;background:#f3f0ec;border-radius:6px;padding:10px;max-height:260px;overflow:auto;white-space:pre;margin:0}
+.check li{margin:6px 0;list-style:none}
+.check{padding:0}
+.check label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.check input{margin-top:5px}
+.check h4{margin:18px 0 6px;font-size:14px;text-transform:uppercase;letter-spacing:.05em;color:#6d675f}
+.pg>*{min-width:0}
+@media (max-width:860px){.pg{grid-template-columns:1fr}}
+</style>
+<h2 class="sec">Plac testowy</h2>
+<p>Zmieniaj ustawienia po lewej — widżet przebudowuje się od razu, bez przeładowania strony (przez <code>VideoPop.init(config)</code>). Na tej stronie zapamiętywanie zamknięcia jest wyłączone.</p>
+<div class="pg">
+<form class="panel" id="ctl" onsubmit="return false" aria-label="Ustawienia widżetu">
+  <fieldset><legend>Kod rabatowy</legend>
+    <div class="opts"><label><input type="radio" name="code" value="on" checked> Włączony (START20 · −20%)</label><label><input type="radio" name="code" value="off"> Wyłączony</label></div>
+  </fieldset>
+  <fieldset><legend>Ramka bąbelka</legend>
+    <div class="opts">
+      <label><input type="radio" name="ring" value="" checked> Bez ramki</label>
+      <label><input type="radio" name="ring" value="#000000"> <span class="sw" style="background:#000"></span> Czarna</label>
+      <label><input type="radio" name="ring" value="#ffffff"> <span class="sw" style="background:#fff"></span> Biała</label>
+      <label><input type="radio" name="ring" value="#d8c3a5"> <span class="sw" style="background:#d8c3a5"></span> Beżowa</label>
+      <label><input type="radio" name="ring" value="#cc0000"> <span class="sw" style="background:#cc0000"></span> Czerwona</label>
+      <label><input type="radio" name="ring" value="custom"> Własny kolor</label>
+    </div>
+    <div class="row" style="margin-top:10px"><label>Własny kolor: <input type="color" id="ringCustom" value="#3b5bdb"></label>
+      <label>Grubość: <select id="ringWidth"><option>2</option><option selected>3</option><option>4</option><option>6</option></select> px</label></div>
+  </fieldset>
+  <fieldset><legend>Pozycja</legend>
+    <div class="opts"><label><input type="radio" name="pos" value="right" checked> Prawy dół</label><label><input type="radio" name="pos" value="left"> Lewy dół</label></div>
+  </fieldset>
+  <fieldset><legend>Kolor akcentu (przyciski)</legend>
+    <div class="row"><input type="color" id="accent" value="#111111"> <span id="accentHex">#111111</span></div>
+  </fieldset>
+  <fieldset><legend><label for="ctaText">Tekst przycisku CTA</label></legend>
+    <input type="text" id="ctaText" value="Dodaj do koszyka">
+  </fieldset>
+  <fieldset><legend><label for="labelText">Podpis obok bąbelka (puste = brak)</label></legend>
+    <input type="text" id="labelText" value="Cześć! Kliknij tutaj">
+  </fieldset>
+  <fieldset><legend>Wybory (chipsy)</legend>
+    <div class="opts"><label><input type="radio" name="chips" value="on" checked> Pokaż</label><label><input type="radio" name="chips" value="off"> Ukryj</label></div>
+  </fieldset>
+  <div class="row">
+    <button type="button" class="btn sm" id="openBtn">Otwórz pop-up</button>
+    <button type="button" class="btn sm ghost" id="destroyBtn">Usuń widżet</button>
+    <button type="button" class="btn sm ghost" id="mountBtn">Zamontuj ponownie</button>
+  </div>
+</form>
+<div>
+  <div class="panel" style="margin-bottom:20px">
+    <h3>Zdarzenia (videopop:event)</h3>
+    <pre id="log" aria-live="polite"></pre>
+  </div>
+  <div class="panel" style="margin-bottom:20px">
+    <h3>Aktualna konfiguracja</h3>
+    <pre id="cfg"></pre>
+    <p class="row" style="margin:10px 0 0"><button type="button" class="btn sm ghost" id="copyCfg">Kopiuj JSON</button></p>
+  </div>
+</div>
+</div>
+
+<section class="panel" style="margin-top:30px" id="lista">
+<h3>Lista kontrolna testów</h3>
+<p style="color:#6d675f;font-size:14px;margin-top:0">Zaznaczenia zapisują się w tej przeglądarce. Testuj na: komputerze w Chrome, komputerze w Safari i na telefonie (iPhone Safari + Android Chrome).</p>
+<ul class="check" id="checks">
+<li class="h"><h4>Gdzie pokazuje się bąbelek</h4></li>
+<li><label><input type="checkbox"> Strona główna: bąbelek „Powitanie” z czarną ramką i podpisem, pojawia się po ok. 1 s.</label></li>
+<li><label><input type="checkbox"> Sweter Alba (produkt): bąbelek „Sweter Alba” bez ramki.</label></li>
+<li><label><input type="checkbox"> Kolekcja: brak bąbelka (brak pasującego wideo).</label></li>
+<li><label><input type="checkbox"> Koszyk: brak bąbelka (wykluczenie /koszyk).</label></li>
+<li><label><input type="checkbox"> Bąbelek odtwarza wideo w kółko, bez dźwięku.</label></li>
+<li class="h"><h4>Pop-up</h4></li>
+<li><label><input type="checkbox"> Kliknięcie bąbelka otwiera kartę 9:16 (komputer) / panel od dołu prawie na cały ekran (telefon).</label></li>
+<li><label><input type="checkbox"> Wideo startuje od początku, z dźwiękiem.</label></li>
+<li><label><input type="checkbox"> Pasek postępu się przesuwa; kliknięcie w pasek przewija.</label></li>
+<li><label><input type="checkbox"> Przycisk wycisz / włącz dźwięk działa.</label></li>
+<li><label><input type="checkbox"> Stuknięcie w wideo pauzuje i wznawia.</label></li>
+<li><label><input type="checkbox"> Zamykanie: ×, klawisz Esc, kliknięcie poza kartą.</label></li>
+<li><label><input type="checkbox"> Klawiatura: Tab krąży tylko w karcie; po zamknięciu fokus wraca na bąbelek.</label></li>
+<li><label><input type="checkbox"> Na telefonie strona pod spodem się nie przewija, gdy karta jest otwarta.</label></li>
+<li class="h"><h4>Kod rabatowy i przyciski</h4></li>
+<li><label><input type="checkbox"> Strona główna: widać „START20 · −20%”, „Kopiuj” zmienia się na „Skopiowano ✓”, kod jest w schowku.</label></li>
+<li><label><input type="checkbox"> „Użyj kodu w koszyku →” prowadzi do koszyka z komunikatem o kodzie.</label></li>
+<li><label><input type="checkbox"> Produkt: brak kodu (wyłączony), jest „Dodaj do koszyka” → koszyk z produktem.</label></li>
+<li><label><input type="checkbox"> „Tabela rozmiarów” otwiera się w nowej karcie.</label></li>
+<li><label><input type="checkbox"> Chipsy wyboru zmieniają wideo i opis (Powitanie / Nowa kolekcja / Sweter Alba).</label></li>
+<li class="h"><h4>Plac testowy</h4></li>
+<li><label><input type="checkbox"> Kod włącz / wyłącz — chip znika i wraca.</label></li>
+<li><label><input type="checkbox"> Ramki: brak, czarna, biała, beżowa, czerwona, własny kolor, różna grubość.</label></li>
+<li><label><input type="checkbox"> Pozycja lewo / prawo (bąbelek i karta).</label></li>
+<li><label><input type="checkbox"> Kolor akcentu zmienia główny przycisk (tekst czytelny na jasnym i ciemnym).</label></li>
+<li><label><input type="checkbox"> Własny tekst CTA się pojawia.</label></li>
+<li><label><input type="checkbox"> × na bąbelku ukrywa go; na stronach sklepu nie wraca do końca sesji karty przeglądarki.</label></li>
+<li><label><input type="checkbox"> Brak błędów w konsoli; w konsoli widać zdarzenia view / open / cta_click / code_copy.</label></li>
+</ul>
+<p class="row"><button type="button" class="btn sm ghost" id="resetChecks">Wyczyść listę</button> <button type="button" class="btn sm ghost" id="resetDismiss">Przywróć ukryte bąbelki w sklepie</button></p>
+</section>
+</main>
+<footer>Alba Studio to fikcyjna marka stworzona do testów widżetu Bubble Pop.</footer>
+<script src="w.js"></script>
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)};
+  var val=function(n){var e=document.querySelector('input[name='+n+']:checked');return e?e.value:''};
+  function build(){
+    var ring=val('ring'); if(ring==='custom') ring=$('#ringCustom').value; if(!ring) ring=null;
+    var main={
+      id:'plac', name:'Plac testowy', src:'media/demo.mp4', poster:'media/demo.jpg',
+      label:$('#labelText').value.trim(),
+      title:'Witaj w Alba Studio', caption:'Podgląd z placu testowego — zmieniaj ustawienia po lewej.',
+      show:[{type:'all'}],
+      discount:{enabled:val('code')==='on', code:'START20', label:'−20%', applyUrl:'koszyk.html?kod={code}', applyLabel:'Użyj kodu w koszyku →'},
+      cta:[{label:$('#ctaText').value.trim()||'Dodaj do koszyka', url:'koszyk.html?dodano=sweter-alba', style:'primary'},
+           {label:'Zobacz kolekcję', url:'kolekcja.html', style:'secondary'}]
+    };
+    if(val('chips')==='on') main.choices=[{label:'Powitanie',video:'plac'},{label:'Nowa kolekcja',video:'zima'}];
+    return {
+      basePath:'auto', position:val('pos'), accent:$('#accent').value, ring:ring, ringWidth:+$('#ringWidth').value,
+      delay:0, rememberDismiss:false, log:true,
+      videos:[main,{id:'zima',name:'Kolekcja Zima',src:'media/demo.mp4',poster:'media/demo.jpg',title:'Kolekcja Zima 2026',
+        caption:'Drugie wideo — pojawia się po kliknięciu chipa.',show:[],cta:[{label:'Przeglądaj kolekcję',url:'kolekcja.html',style:'primary'}]}]
+    };
+  }
+  var t;
+  function apply(){ clearTimeout(t); t=setTimeout(function(){ var c=build(); $('#cfg').textContent=JSON.stringify(c,null,2); VideoPop.init(c); },120); }
+  $('#ctl').addEventListener('input',apply); $('#ctl').addEventListener('change',apply);
+  $('#ringCustom').addEventListener('input',function(){document.querySelector('input[name=ring][value=custom]').checked=true});
+  $('#accent').addEventListener('input',function(){$('#accentHex').textContent=this.value});
+  $('#openBtn').onclick=function(){VideoPop.open()};
+  $('#destroyBtn').onclick=function(){VideoPop.destroy()};
+  $('#mountBtn').onclick=function(){VideoPop.init(build())};
+  $('#copyCfg').onclick=function(){var b=this;navigator.clipboard&&navigator.clipboard.writeText($('#cfg').textContent).then(function(){b.textContent='Skopiowano ✓';setTimeout(function(){b.textContent='Kopiuj JSON'},2000)})};
+  $('#resetDismiss').onclick=function(){VideoPop.resetDismiss();this.textContent='Gotowe ✓'};
+  window.addEventListener('videopop:event',function(e){var d=e.detail,l=$('#log');
+    l.textContent=new Date(d.ts).toLocaleTimeString('pl-PL')+'  '+d.type+'  '+JSON.stringify(Object.assign({},d,{type:undefined,ts:undefined,path:undefined}))+'\n'+l.textContent;});
+  var boxes=document.querySelectorAll('#checks input'), KEY='videopop:checklist';
+  var saved={}; try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+  boxes.forEach(function(b,i){b.checked=!!saved[i];b.onchange=function(){saved[i]=b.checked;try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}}});
+  $('#resetChecks').onclick=function(){saved={};boxes.forEach(function(b){b.checked=false});try{localStorage.removeItem(KEY)}catch(e){}};
+  var c=build(); $('#cfg').textContent=JSON.stringify(c,null,2); VideoPop.init(c);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Koszyk — Alba Studio (test Bubble Pop)</title>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="testbar" role="note"><strong>Strona testowa Bubble Pop — nie jest to prawdziwy sklep</strong><span><a href="index.html">Strona główna</a> · <a href="kolekcja.html">Kolekcja</a> · <a href="produkt.html">Sweter Alba</a> · <a href="koszyk.html" aria-current="page">Koszyk</a> · <a href="test.html">Plac testowy</a></span></div>
+<header class="shop">
+  <a class="logo" href="index.html">ALBA STUDIO</a>
+  <nav class="main" aria-label="Menu sklepu"><a href="kolekcja.html">Kolekcja</a><a href="produkt.html">Sweter Alba</a><a href="koszyk.html">Koszyk (<span id="cc">0</span>)</a></nav>
+</header>
+<main class="cart">
+<h2 class="sec">Koszyk</h2>
+<p class="note">Test: koszyk jest wykluczony w config.json (<code>/koszyk</code>), więc bąbelek <strong>nie może</strong> się tu pojawić.</p>
+<div id="code-msg"></div>
+<div id="items"></div>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search);
+  try{ if(q.get('dodano')) sessionStorage.setItem('alba:cart','sweter-alba'); }catch(e){}
+  var has=false; try{has=!!sessionStorage.getItem('alba:cart')}catch(e){}
+  var items=document.getElementById('items');
+  var price=489, kod=q.get('kod');
+  if(kod){ document.getElementById('code-msg').innerHTML='<div class="note ok">Kod <strong></strong> został zastosowany (symulacja): −20%.</div>'; document.querySelector('#code-msg strong').textContent=kod; }
+  if(has){
+    var total=kod?Math.round(price*0.8):price;
+    items.innerHTML='<div class="cart-row"><img src="media/sweter.jpg" alt=""><div class="grow"><strong>Sweter Alba</strong><br><span style="color:#6d675f">Rozmiar S · 1 szt.</span></div><div>489 zł</div></div>'+
+      '<p style="text-align:right;font-size:18px">Razem: <strong>'+total+' zł</strong></p><p style="text-align:right"><button class="btn" type="button" onclick="alert(\'To tylko test — nic nie zostało zamówione.\')">Przejdź do kasy</button> <button class="btn ghost" type="button" id="clr">Wyczyść</button></p>';
+    document.getElementById('clr').onclick=function(){try{sessionStorage.removeItem('alba:cart')}catch(e){} location.href='koszyk.html'};
+  } else items.innerHTML='<p>Twój koszyk jest pusty. <a href="produkt.html">Zobacz Sweter Alba →</a></p>';
+})();
+</script>
+</main>
+<footer>Alba Studio to fikcyjna marka stworzona do testów widżetu Bubble Pop. Żadne zamówienie nie zostanie zrealizowane.</footer>
+<script>try{document.getElementById('cc').textContent=sessionStorage.getItem('alba:cart')?'1':'0'}catch(e){}</script>
+<script src="w.js" data-config="config.json" defer></script>
+</body>
+</html>

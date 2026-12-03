@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Strona główna — Alba Studio (test Bubble Pop)</title>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="testbar" role="note"><strong>Strona testowa Bubble Pop — nie jest to prawdziwy sklep</strong><span><a href="index.html" aria-current="page">Strona główna</a> · <a href="kolekcja.html">Kolekcja</a> · <a href="produkt.html">Sweter Alba</a> · <a href="koszyk.html">Koszyk</a> · <a href="test.html">Plac testowy</a></span></div>
+<header class="shop">
+  <a class="logo" href="index.html">ALBA STUDIO</a>
+  <nav class="main" aria-label="Menu sklepu"><a href="kolekcja.html">Kolekcja</a><a href="produkt.html">Sweter Alba</a><a href="koszyk.html">Koszyk (<span id="cc">0</span>)</a></nav>
+</header>
+<main>
+<section class="hero">
+  <div>
+    <h1>Dzianiny, które zostają na lata</h1>
+    <p>Ręcznie robione swetry z naturalnej wełny merynosowej. Szyte w małych seriach w Łodzi.</p>
+    <p><a class="btn" href="kolekcja.html">Zobacz kolekcję</a> &nbsp; <a class="btn ghost" href="produkt.html">Sweter Alba</a></p>
+  </div>
+  <img src="media/look.jpg" alt="Modelka w beżowym swetrze" width="480" height="600">
+</section>
+<h2 class="sec">Bestsellery</h2>
+<div class="grid">
+  <div class="item"><a href="produkt.html"><img class="ph" src="media/sweter.jpg" alt="Sweter Alba" loading="lazy"><h3>Sweter Alba</h3><div class="price">489 zł</div></a></div>
+  <div class="item"><a href="kolekcja.html"><span class="ph" style="background:#d9cbb8"></span><h3>Kardigan Mira</h3><div class="price">529 zł</div></a></div>
+  <div class="item"><a href="kolekcja.html"><span class="ph" style="background:#c8c2b8"></span><h3>Golf Nora</h3><div class="price">459 zł</div></a></div>
+  <div class="item"><a href="kolekcja.html"><span class="ph" style="background:#e3d6c3"></span><h3>Kamizelka Ida</h3><div class="price">339 zł</div></a></div>
+</div>
+</main>
+<footer>Alba Studio to fikcyjna marka stworzona do testów widżetu Bubble Pop. Żadne zamówienie nie zostanie zrealizowane.</footer>
+<script>try{document.getElementById('cc').textContent=sessionStorage.getItem('alba:cart')?'1':'0'}catch(e){}</script>
+<script src="w.js" data-config="config.json" defer></script>
+</body>
+</html>
